@@ -30,6 +30,21 @@ spanning many steps.
 
 Refusals are exits with a reason, never silent skips.
 
+## Can I convert checkpoint files (`*_hdf5_chk_*`)?
+
+Yes — checkpoints use the identical format-9 layout and carry the full
+simulation state instead of just the diagnostics. Gate-verified on a real
+LaserSlab checkpoint: **44 variables, 54 780 blocks, 14 023 680 cells
+bit-exact, zero failures**. Two notes:
+
+* directory scanning picks up both `hdf5_plt_cnt_` and `hdf5_chk_` files;
+  if a folder mixes both for the same step, the converter stops on the
+  duplicate `nstep` instead of guessing — pass the files you want;
+* checkpoints of runs that track particles embed the particle datasets
+  directly in the file. Until particle support lands, the converter
+  prints an explicit `NOTE: ... particle datasets are NOT in the output`
+  for those files. No silent omission.
+
 ## Where are my particles?
 
 Tracer particles live in separate `RUN_hdf5_part_NNNN` files. Reading them

@@ -50,7 +50,8 @@ prints, for example:
   variables: dens depo tele tion trad ye sumy cham targ pres lase
 ```
 
-Nothing is written. Use it to see the exact variable names — they are what
+Works identically for checkpoints (`*_hdf5_chk_*` — same format, full
+state variables). Nothing is written. Use it to see the exact variable names — they are what
 `-f` matches and what Python later shows you.
 
 !!! note "Short names are real names"
