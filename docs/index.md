@@ -31,6 +31,11 @@ understands the result.
 
 ## What you get
 
+* **Model-agnostic.** The converter never interprets physics: it converts
+  the grid and whatever variables your setup writes. Any FLASH 4.x run
+  using the standard HDF5 output layout works — the LaserSlab validation
+  certifies the machinery, not one setup. (See
+  [FAQ](faq.md#i-run-a-different-physics-model-than-laserslab--will-it-work).)
 * **Exact numbers.** The tool never rescales, rounds or reorders anything.
 * **Correct geometry.** Grid spacing, offsets, axis labels and the
   cylindrical flag are stored, in meters, so tools draw fields at the right
