@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="Helvetica,Arial,sans-serif" font-size="13">
+  <style>
+    .frame { fill:none; stroke:#37474f; stroke-width:2; }
+    .thin  { fill:none; stroke:#90a4ae; stroke-width:1; }
+    .l2    { fill:#e8eaf6; stroke:#3949ab; stroke-width:2; }
+    .l3    { fill:#c5cae9; stroke:#283593; stroke-width:2; }
+    .head  { font-weight:bold; fill:#263238; }
+    .lbl   { fill:#455a64; }
+    .arr   { stroke:#3949ab; stroke-width:2; fill:none; marker-end:url(#a); }
+    .cell  { fill:#3949ab; }
+    .cell3 { fill:#1a237e; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3949ab"/></marker></defs>
+
+  <!-- left: octree cross-section -->
+  <text x="20" y="28" class="head">FLASH octree (one plotfile)</text>
+  <rect x="20" y="45" width="240" height="240" class="frame"/>
+  <!-- level-1 coarse cells: 4x4 -->
+  <g class="thin">
+    <line x1="80" y1="45" x2="80" y2="285"/><line x1="140" y1="45" x2="140" y2="285"/><line x1="200" y1="45" x2="200" y2="285"/>
+    <line x1="20" y1="105" x2="260" y2="105"/><line x1="20" y1="165" x2="260" y2="165"/><line x1="20" y1="225" x2="260" y2="225"/>
+  </g>
+  <!-- level-2 patch -->
+  <rect x="140" y="105" width="120" height="120" class="l2"/>
+  <g class="thin"><line x1="200" y1="105" x2="200" y2="225"/><line x1="140" y1="165" x2="260" y2="165"/></g>
+  <!-- level-3 patch -->
+  <rect x="200" y="165" width="60" height="60" class="l3"/>
+  <g class="thin"><line x1="230" y1="165" x2="230" y2="225"/><line x1="200" y1="195" x2="260" y2="195"/></g>
+  <text x="24" y="64" class="lbl">level 1</text>
+  <text x="144" y="122" class="lbl">level 2</text>
+  <text x="203" y="182" class="lbl" font-size="11">lvl 3</text>
+  <text x="20" y="310" class="lbl">only the smallest boxes (leaves) hold data</text>
+
+  <path d="M290 100 L360 80" class="arr"/>
+  <path d="M300 170 L360 170" class="arr"/>
+  <path d="M290 240 L360 260" class="arr"/>
+
+  <!-- right: three level grids -->
+  <text x="380" y="28" class="head">openPMD: one uniform grid per level</text>
+
+  <text x="380" y="82" class="lbl">dens  (level 1)</text>
+  <rect x="480" y="50" width="160" height="60" class="frame"/>
+  <g class="thin">
+    <line x1="520" y1="50" x2="520" y2="110"/><line x1="560" y1="50" x2="560" y2="110"/><line x1="600" y1="50" x2="600" y2="110"/>
+    <line x1="480" y1="80" x2="640" y2="80"/>
+  </g>
+  <rect x="480" y="50" width="40" height="30" class="cell" opacity="0.25"/>
+  <rect x="520" y="50" width="40" height="30" class="cell" opacity="0.25"/>
+  <rect x="600" y="50" width="40" height="30" class="cell" opacity="0.25"/>
+  <rect x="480" y="80" width="40" height="30" class="cell" opacity="0.25"/>
+  <rect x="600" y="80" width="40" height="30" class="cell" opacity="0.25"/>
+
+  <text x="380" y="172" class="lbl">dens_2  (level 2)</text>
+  <rect x="480" y="130" width="240" height="80" class="frame"/>
+  <g class="thin">
+    <line x1="540" y1="130" x2="540" y2="210"/><line x1="600" y1="130" x2="600" y2="210"/><line x1="660" y1="130" x2="660" y2="210"/>
+    <line x1="480" y1="170" x2="720" y2="170"/>
+  </g>
+  <rect x="600" y="130" width="60" height="40" class="cell" opacity="0.45"/>
+  <rect x="660" y="130" width="60" height="40" class="cell" opacity="0.45"/>
+  <rect x="600" y="170" width="60" height="40" class="cell" opacity="0.45"/>
+
+  <text x="380" y="272" class="lbl">dens_3  (level 3)</text>
+  <rect x="480" y="230" width="320" height="60" class="frame"/>
+  <g class="thin">
+    <line x1="560" y1="230" x2="560" y2="290"/><line x1="640" y1="230" x2="640" y2="290"/><line x1="720" y1="230" x2="720" y2="290"/>
+    <line x1="480" y1="260" x2="800" y2="260"/>
+  </g>
+  <rect x="720" y="230" width="80" height="30" class="cell3" opacity="0.5"/>
+  <rect x="720" y="260" width="80" height="30" class="cell3" opacity="0.5"/>
+
+  <text x="480" y="316" class="lbl">shaded = leaf blocks, stored as real chunks · unshaded = holes (read as 0, not physics)</text>
+</svg>
