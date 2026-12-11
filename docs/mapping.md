@@ -93,6 +93,7 @@ kept, so nothing is lost between FLASH and the analysis stage:
 | `flash_nstep` | FLASH's step number (also the iteration label) |
 | `flash_theta_wedge_rad` | wedge angle for 2D cylindrical runs |
 | `rtp_*` | **every runtime parameter** from the file (integers, reals, strings, booleans) — this is your `flash.par` |
+| `scalar_*` | **every entry of the file's scalar tables** (real, integer, logical, string scalars) — including the ones FLASH keeps for its own bookkeeping (`dtnew`, `checkpointfilenumber`, …) |
 
 | attribute (per mesh record) | content |
 | :--- | :--- |

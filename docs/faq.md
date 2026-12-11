@@ -1,5 +1,34 @@
 # FAQ & limitations
 
+## I run a different physics model than LaserSlab — will it work?
+
+Very likely yes for the data, and flash2opmd is deliberately **physics
+blind**: it never interprets variables. It reads the block tables and the
+variable list (`unknown names`) and converts whatever is there — a
+radiative-hydro run, an MHD run, a flame-network run with 200 isotope
+fields is just "more variables" to the converter. The LaserSlab
+validation guarantees *the machinery* (AMR geometry, offsets, ordering,
+datatypes, provenance), not the variable names.
+
+What actually decides compatibility is the **file layout**, not the
+physics:
+
+* **Works:** any FLASH 4.x file in the classic flat "format 9" layout
+  (one root group: `bounding box`, `refine level`, `node type`,
+  `unknown names`, per-variable datasets). That is what LaserSlab's
+  `flash.par` produced; the same settings carry over to other setups.
+* **Refuses loudly:** ASDF-layout files (`/grid` groups + WriteHints),
+  3D cylindrical geometry, blocks not on a uniform per-level lattice.
+* **Reports, does not hide:** variables without datasets, embedded
+  particles, and any root dataset outside the handled model (e.g. the
+  checkpoint guard-surface table `gsurr_blks` prints
+  `NOTE: ... was NOT converted`). Run the converter once on your setup's
+  first output and **read the NOTEs** — that is your compatibility
+  report.
+* **Units caveat:** physics-specific variables arrive dimensionless with
+  a `units_note` until your convention is confirmed (see
+  [units](mapping.md)).
+
 ## Do I need FLASH installed?
 
 No. flash2opmd is a standalone HDF5 reader: MPI + HDF5 + openPMD-api with
